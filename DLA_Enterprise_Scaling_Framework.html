@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DLA Enterprise Scaling Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  /* ── RESET & BASE ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #0F2044;
+    --navy-mid:   #1B3260;
+    --blue:       #1E5FAD;
+    --blue-light: #3B82D4;
+    --blue-pale:  #EAF2FB;
+    --gold:       #B07D2A;
+    --gold-pale:  #FDF6E8;
+    --green:      #1A5C35;
+    --green-pale: #EBF5EF;
+    --red:        #8B1A1A;
+    --red-pale:   #FCEAEA;
+    --slate:      #3C4B63;
+    --muted:      #637085;
+    --line:       #D8DDE6;
+    --bg:         #F6F8FB;
+    --white:      #FFFFFF;
+    --serif:      'DM Serif Display', Georgia, serif;
+    --sans:       'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--slate);
+    background: var(--bg);
+  }
+
+  /* ── HEADER ───────────────────────────────────────────────── */
+  .site-header {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--blue-light);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-seal {
+    width: 36px;
+    height: 36px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    color: white;
+    letter-spacing: 0.02em;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+  .header-text { display: flex; flex-direction: column; }
+  .header-agency { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .header-doc { font-size: 14px; font-weight: 500; color: white; }
+  .header-nav { display: flex; gap: 4px; }
+  .header-nav a {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background .15s, color .15s;
+    letter-spacing: 0.02em;
+  }
+  .header-nav a:hover { background: rgba(255,255,255,0.1); color: white; }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,95,173,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-light), transparent);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    color: white;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+  .hero-title em { font-style: italic; color: rgba(255,255,255,0.7); }
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    max-width: 640px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── MAIN LAYOUT ──────────────────────────────────────────── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+
+  /* ── SECTION HEADERS ──────────────────────────────────────── */
+  .section { margin-bottom: 4rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--blue);
+    font-style: italic;
+    min-width: 24px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .section-intro {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── PURPOSE BLOCK ────────────────────────────────────────── */
+  .purpose-block {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 1.5rem 1.75rem;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--slate);
+  }
+
+  /* ── PHASE FLOW ───────────────────────────────────────────── */
+  .phase-flow {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr;
+    gap: 0;
+    align-items: stretch;
+    margin-bottom: 1.25rem;
+  }
+  .phase-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--line);
+    font-size: 22px;
+  }
+  .phase-card {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .phase-hdr {
+    padding: 14px 18px 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .phase-num-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .phase-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+  .phase-body { padding: 14px 18px 16px; background: var(--white); }
+  .phase-focus { font-size: 13.5px; color: var(--slate); line-height: 1.65; margin-bottom: 10px; }
+  .phase-items { list-style: none; }
+  .phase-items li {
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .phase-items li::before { content: "—"; position: absolute; left: 0; color: var(--line); }
+  .phase-owner {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .phase-owner span { color: var(--slate); }
+  .phase-sbir {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    border: 1px dashed var(--line);
+  }
+
+  /* Phase color themes */
+  .ph1 .phase-hdr { background: #1B3260; color: white; }
+  .ph1 .phase-num-badge { color: rgba(255,255,255,0.65); }
+  .ph1 .phase-name { color: white; }
+  .ph1 .phase-sbir { background: #EAF2FB; border-color: #B5D4F4; }
+
+  .ph2 .phase-hdr { background: #7A5520; color: white; }
+  .ph2 .phase-num-badge { color: rgba(255,255,255,0.65); }
+  .ph2 .phase-name { color: white; }
+  .ph2 .phase-sbir { background: #FDF6E8; border-color: #E8C97A; }
+
+  .ph3 .phase-hdr { background: #1A5C35; color: white; }
+  .ph3 .phase-num-badge { color: rgba(255,255,255,0.65); }
+  .ph3 .phase-name { color: white; }
+  .ph3 .phase-sbir { background: #EBF5EF; border-color: #8FC9A3; }
+
+  /* ── ALERT BARS ───────────────────────────────────────────── */
+  .alert {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-bottom: 1rem;
+  }
+  .alert-label {
+    padding: 14px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    line-height: 1.4;
+  }
+  .alert-body {
+    padding: 14px 18px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    background: var(--white);
+    color: var(--slate);
+  }
+  .alert-kill .alert-label { background: var(--red-pale); color: var(--red); border-right: 1px solid #F5C6C6; }
+  .alert-ppbe .alert-label { background: var(--gold-pale); color: var(--gold); border-right: 1px solid #E8C97A; }
+  .alert-wf   .alert-label { background: var(--blue-pale); color: var(--blue); border-right: 1px solid #B5D4F4; }
+
+  /* ── GATE CARDS ───────────────────────────────────────────── */
+  .gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .gate-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .gate-hdr { padding: 16px 18px 14px; }
+  .gate-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .gate-title { font-family: var(--serif); font-size: 1rem; line-height: 1.3; }
+  .gate-body { padding: 0 18px 16px; }
+  .gate-trigger { font-size: 12px; font-style: italic; margin-bottom: 10px; }
+  .gate-items { list-style: none; margin-bottom: 12px; }
+  .gate-items li { font-size: 13px; padding-left: 14px; position: relative; margin-bottom: 5px; line-height: 1.5; color: var(--slate); }
+  .gate-items li::before { content: "—"; position: absolute; left: 0; color: var(--line); }
+  .gate-level {
+    font-size: 12px;
+    font-weight: 500;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .gate-a .gate-hdr { background: var(--blue-pale); border-bottom: 2px solid #1E5FAD; }
+  .gate-a .gate-tag { background: #1E5FAD; color: white; }
+  .gate-a .gate-title { color: var(--navy); }
+  .gate-a .gate-trigger { color: var(--blue); }
+
+  .gate-b .gate-hdr { background: var(--gold-pale); border-bottom: 2px solid #B07D2A; }
+  .gate-b .gate-tag { background: #B07D2A; color: white; }
+  .gate-b .gate-title { color: #5C3D0A; }
+  .gate-b .gate-trigger { color: var(--gold); }
+
+  .gate-c .gate-hdr { background: var(--green-pale); border-bottom: 2px solid #1A5C35; }
+  .gate-c .gate-tag { background: #1A5C35; color: white; }
+  .gate-c .gate-title { color: #0E3320; }
+  .gate-c .gate-trigger { color: var(--green); }
+
+  /* ── ROLE CARDS ───────────────────────────────────────────── */
+  .roles { display: flex; flex-direction: column; gap: 1rem; }
+  .role-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    overflow: hidden;
+  }
+  .role-left {
+    background: var(--navy);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .role-name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: white;
+    line-height: 1.25;
+  }
+  .role-org { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.45; }
+  .role-phases { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .rp-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+  .rp1 { background: rgba(59,130,212,0.25); color: #8EC5F5; }
+  .rp2 { background: rgba(176,125,42,0.25); color: #F0C97A; }
+  .rp3 { background: rgba(26,92,53,0.3); color: #7CC9A0; }
+  .rpa { background: rgba(100,120,150,0.25); color: rgba(255,255,255,0.5); font-style: italic; }
+  .role-right { padding: 18px 22px; }
+  .role-items { list-style: none; }
+  .role-items li {
+    font-size: 13.5px;
+    color: var(--slate);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+    line-height: 1.55;
+  }
+  .role-items li::before { content: "—"; position: absolute; left: 0; color: var(--line); }
+  .role-items li strong { color: var(--navy); font-weight: 600; }
+
+  /* ── ARTIFACT CARDS ───────────────────────────────────────── */
+  .artifacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .artifact-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .artifact-hdr {
+    background: var(--navy);
+    padding: 16px 18px;
+  }
+  .artifact-name { font-family: var(--serif); font-size: 1rem; color: white; margin-bottom: 4px; }
+  .artifact-gate { font-size: 11px; color: rgba(255,255,255,0.5); font-style: italic; }
+  .artifact-body { padding: 14px 18px; font-size: 13.5px; line-height: 1.65; color: var(--slate); }
+  .artifact-items { list-style: none; margin-top: 10px; }
+  .artifact-items li { padding-left: 14px; position: relative; margin-bottom: 5px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .artifact-items li::before { content: "—"; position: absolute; left: 0; color: var(--line); }
+
+  /* ── SBIR TABLE ───────────────────────────────────────────── */
+  .sbir-map {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .sbir-map-hdr {
+    background: var(--navy);
+    padding: 12px 18px;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+  }
+  .sbir-map-hdr span { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .sbir-map-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .sbir-map-row:nth-child(odd) .sbir-cell { background: var(--bg); }
+  .sbir-cell { padding: 14px 18px; font-size: 13.5px; line-height: 1.6; }
+  .sbir-cell:first-child { font-weight: 600; color: var(--navy); border-right: 1px solid var(--line); font-size: 13px; }
+  .sbir-cell:last-child { color: var(--slate); }
+
+  .sbir-failures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+  .sbir-fail-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sbir-fail-hdr {
+    background: var(--red-pale);
+    border-bottom: 2px solid var(--red);
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--red);
+  }
+  .sbir-fail-body { padding: 12px 16px; font-size: 13px; line-height: 1.6; color: var(--slate); }
+
+  /* ── PRINT STYLES ─────────────────────────────────────────── */
+  @media print {
+    .site-header { position: relative; }
+    .hero { padding: 2rem; }
+    .hero::before, .hero::after { display: none; }
+    body { font-size: 11pt; }
+    .phase-flow { grid-template-columns: 1fr 20px 1fr 20px 1fr; }
+    .gates, .artifacts, .sbir-failures { grid-template-columns: repeat(3,1fr); }
+    .section { break-inside: avoid; page-break-inside: avoid; }
+    .gate-card, .role-card, .artifact-card { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  @media (max-width: 860px) {
+    .phase-flow { grid-template-columns: 1fr; }
+    .phase-arrow { display: none; }
+    .gates { grid-template-columns: 1fr; }
+    .artifacts { grid-template-columns: 1fr; }
+    .sbir-failures { grid-template-columns: 1fr; }
+    .role-card { grid-template-columns: 1fr; }
+    .role-left { padding: 16px 18px; }
+    .alert { grid-template-columns: 1fr; }
+    .alert-label { border-right: none !important; border-bottom: 1px solid var(--line); }
+    .header-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-seal">DLA</div>
+      <div class="header-text">
+        <span class="header-agency">Defense Logistics Agency</span>
+        <span class="header-doc">Enterprise Scaling Framework</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="#phases">Phases</a>
+      <a href="#gates">Gate Reviews</a>
+      <a href="#roles">Roles</a>
+      <a href="#artifacts">Artifacts</a>
+      <a href="#sbir">SBIR/STTR</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">J68 Innovation &amp; Technology · SES/GOFO Reference</p>
+    <h1 class="hero-title">Enterprise Scaling Framework<br><em>Pilot to Enterprise</em></h1>
+    <p class="hero-sub">A governance architecture for transitioning proven capabilities from pilot to enterprise — shifting ownership from J68 to operational and process directorates with accountability, funding discipline, and repeatable rigor.</p>
+    <div class="hero-meta">
+      <span class="hero-pill">3 Phases</span>
+      <span class="hero-pill">3 Gate Reviews</span>
+      <span class="hero-pill">7 Defined Roles</span>
+      <span class="hero-pill">3 Mandatory Artifacts</span>
+      <span class="hero-pill">SBIR/STTR Integration</span>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+
+  <!-- PURPOSE -->
+  <section class="section" id="purpose">
+    <div class="section-header">
+      <span class="section-num">—</span>
+      <h2 class="section-title">Purpose</h2>
+    </div>
+    <div class="purpose-block">
+      The DLA Enterprise Scaling Framework establishes a repeatable, governance-backed process for transitioning proven capabilities from pilot to enterprise — with explicit accountability for shifting ownership from J68 to the operational and process directorates that will sustain them. The ESF imports the core discipline of milestone accountability, cross-functional gate reviews of increasing seniority, and clear expectations for all participants — without replicating JCIDS overhead. It is designed to eliminate orphan pilots, prevent PPBE gaps from stalling transitions, and ensure that enterprise scaling is a managed process rather than an informal handoff.
+    </div>
+  </section>
+
+  <!-- SECTION I — PHASES -->
+  <section class="section" id="phases">
+    <div class="section-header">
+      <span class="section-num">I.</span>
+      <h2 class="section-title">Phased Scaling Pathway</h2>
+    </div>
+    <p class="section-intro">Every capability follows a three-phase arc from controlled pilot to enterprise sustainment. Each phase has a defined primary owner, explicit entry and exit criteria, and mandatory artifacts. Ownership is not transferred at the end — it is committed to at Gate A and formalized at Gate B.</p>
+
+    <div class="phase-flow">
+      <!-- Phase 1 -->
+      <div class="phase-card ph1">
+        <div class="phase-hdr">
+          <span class="phase-num-badge">Phase 1</span>
+          <span class="phase-name">Proof of Value</span>
+        </div>
+        <div class="phase-body">
+          <p class="phase-focus">Technical feasibility, initial ROI, and validation of the solution in a controlled environment. ATO process initiated here — not deferred to Phase 2. Kill criteria defined before work begins.</p>
+          <ul class="phase-items">
+            <li>Pilot governed by the signed Pilot Charter</li>
+            <li>Success metrics defined and measured against baseline</li>
+            <li>ATO process initiated by J6 in coordination with J68</li>
+            <li>Presumptive enterprise owner identified and engaged</li>
+            <li>Bridge funding source identified in coordination with receiving directorate</li>
+          </ul>
+          <div class="phase-sbir"><strong>SBIR/STTR:</strong> Phase II awards are the natural entry point. Phase III contracting vehicle must be identified before pilot launch — not discovered at Gate B.</div>
+          <p class="phase-owner">Primary Owner: <span>J68 / RDT&amp;E Sponsor</span></p>
+        </div>
+      </div>
+
+      <div class="phase-arrow">›</div>
+
+      <!-- Phase 2 -->
+      <div class="phase-card ph2">
+        <div class="phase-hdr">
+          <span class="phase-num-badge">Phase 2</span>
+          <span class="phase-name">Transition Bridge</span>
+        </div>
+        <div class="phase-body">
+          <p class="phase-focus">Operationalization of the capability. J68 shifts to advisory role only — single accountable owner is the receiving directorate from Gate A forward.</p>
+          <ul class="phase-items">
+            <li>J68 in advisory role; receiving directorate holds accountability</li>
+            <li>PPBE bridge funding confirmed and executing</li>
+            <li>Workforce readiness assessment completed</li>
+            <li>Contract vehicle (OTA / IDIQ / FAR Part 12) locked</li>
+            <li>ATO process advancing toward authorization</li>
+          </ul>
+          <div class="phase-sbir"><strong>SBIR/STTR:</strong> Phase III sole-source or competitive FAR Part 12 action executed. Data rights and IP transition plan finalized.</div>
+          <p class="phase-owner">Primary Owner: <span>Enterprise Directorate (Lead) · J68 (Advisor)</span></p>
+        </div>
+      </div>
+
+      <div class="phase-arrow">›</div>
+
+      <!-- Phase 3 -->
+      <div class="phase-card ph3">
+        <div class="phase-hdr">
+          <span class="phase-num-badge">Phase 3</span>
+          <span class="phase-name">Enterprise Scale &amp; Sustain</span>
+        </div>
+        <div class="phase-body">
+          <p class="phase-focus">Full deployment across DLA, supplier integration for contested logistics resilience, and long-term lifecycle management with formal annual sustainment review cycles.</p>
+          <ul class="phase-items">
+            <li>Full deployment to all applicable D-Codes and operating activities</li>
+            <li>Supplier integration for contested logistics resilience</li>
+            <li>Annual sustainment review with corrective action authority</li>
+            <li>Gate C ROI measurement against Gate A projections</li>
+            <li>Lessons learned documented for next ESF cohort</li>
+          </ul>
+          <div class="phase-sbir"><strong>SBIR/STTR:</strong> Small business vendor performance and scaling capacity formally assessed at Gate C.</div>
+          <p class="phase-owner">Primary Owner: <span>Enterprise Directorate · J6 (IT Sustainment)</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-kill">
+      <div class="alert-label">Kill Criteria</div>
+      <div class="alert-body">Kill criteria must be defined in the Pilot Charter before Phase 1 begins. Gate A kill triggers include: pilot fails two or more defined success metrics; ATO is not achievable within 18 months; no directorate commits to single ownership; no viable bridge funding source exists. Early kill authority prevents orphan pilot accumulation and sunk-cost escalation.</div>
+    </div>
+
+    <div class="alert alert-ppbe">
+      <div class="alert-label">PPBE Bridge</div>
+      <div class="alert-body">PPBE cycles run 2+ years. A capability completing Phase 1 today cannot receive POM-aligned funding until FY27 at earliest. The Transition Action Plan must identify a bridge funding source — working capital, O&amp;M flex, or OTA vehicle — confirmed at Gate A, not Gate B. Waiting until Gate B to identify this source will stall the transition.</div>
+    </div>
+  </section>
+
+  <!-- SECTION II — GATES -->
+  <section class="section" id="gates">
+    <div class="section-header">
+      <span class="section-num">II.</span>
+      <h2 class="section-title">Cross-Functional Gate Reviews</h2>
+    </div>
+    <p class="section-intro">Gate reviews replace informal program milestones with mandatory, cross-directorate go/no-go decisions that escalate in seniority commensurate with the commitment being made. A gate is not a briefing — it is a decision event that produces signed accountability documents.</p>
+
+    <div class="gates">
+      <div class="gate-card gate-a">
+        <div class="gate-hdr">
+          <span class="gate-tag">Gate A</span>
+          <div class="gate-title">Pilot Success &amp; Transition Viability</div>
+        </div>
+        <div class="gate-body">
+          <p class="gate-trigger">Trigger: Completion of Phase 1</p>
+          <ul class="gate-items">
+            <li>Validates pilot success metrics were met</li>
+            <li>Confirms ATO pathway is viable within 18 months</li>
+            <li>Receives commitment from the receiving directorate as named, single accountable owner — not a future vote</li>
+            <li>Confirms bridge funding source for the PPBE gap</li>
+            <li>Issues explicit go/no-go including kill decision authority</li>
+            <li>J68 formally transitions to advisory role</li>
+          </ul>
+          <div class="gate-level">O-6 / GS-15 · J68, receiving directorate, J6, Contracting</div>
+        </div>
+      </div>
+
+      <div class="gate-card gate-b">
+        <div class="gate-hdr">
+          <span class="gate-tag">Gate B</span>
+          <div class="gate-title">Enterprise Readiness &amp; Ownership Transfer</div>
+        </div>
+        <div class="gate-body">
+          <p class="gate-trigger">Trigger: Completion of Phase 2</p>
+          <ul class="gate-items">
+            <li>Formal ownership handshake — receiving directorate signs the TAP with a specific J68 step-away date</li>
+            <li>POM funding confirmed; J6 certifies architecture compatibility</li>
+            <li>Workforce readiness assessment signed</li>
+            <li>Contract vehicle confirmed</li>
+            <li>J-Codes, D-Codes, MSC, MILSVC, and OUSW concurrences documented as applicable to capability scope</li>
+            <li>SBIR data rights and IP plan accepted</li>
+          </ul>
+          <div class="gate-level">SES / GOFO · Receiving directorate signs as primary</div>
+        </div>
+      </div>
+
+      <div class="gate-card gate-c">
+        <div class="gate-hdr">
+          <span class="gate-tag">Gate C</span>
+          <div class="gate-title">FOC &amp; Sustainment Review</div>
+        </div>
+        <div class="gate-body">
+          <p class="gate-trigger">Trigger: 90 days post-deployment</p>
+          <ul class="gate-items">
+            <li>Measures enterprise ROI against Gate A projections</li>
+            <li>Establishes formal annual sustainment review cycle with corrective action authority</li>
+            <li>Formally closes the scaling effort and records lessons learned</li>
+            <li>Assesses SBIR/STTR vendor performance and long-term scalability</li>
+            <li>For capabilities with DoD-wide applicability: forwards summary to OUSW</li>
+          </ul>
+          <div class="gate-level">Executive Board · Mr. Bunn / Deputy DG level</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION III — ROLES -->
+  <section class="section" id="roles">
+    <div class="section-header">
+      <span class="section-num">III.</span>
+      <h2 class="section-title">Roles &amp; Accountability Matrix</h2>
+    </div>
+    <p class="section-intro">Seven distinct roles carry obligations across specific phases. The matrix below makes clear who owns what — and when J68 steps away. Phase badges indicate active periods; advisory phases are labeled separately.</p>
+
+    <div class="roles">
+
+      <div class="role-card">
+        <div class="role-left">
+          <div class="role-name">The Incubator</div>
+          <div class="role-org">J68 / RDT&amp;E Sponsor</div>
+          <div class="role-phases">
+            <span class="rp-badge rp1">Phase 1</span>
+            <span class="rp-badge rpa">Phase 2 (advisory)</span>
+          </div>
+        </div>
+        <div class="role-right">
+          <ul class="role-items">
+            <li>De-risks technology and proves the business case</li>
+            <li>Identifies the presumptive enterprise owner <strong>before</strong> the pilot launches</li>
+            <li>Initiates the ATO process in Phase 1 in coordination with J6</li>
+            <li>Defines kill criteria in the Pilot Charter</li>
+            <li>Transitions to advisory role at Gate A — no co-ownership in Phase 2</li>
+            <li>Steps away on the exact date specified in the Transition Action Plan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-left">
+          <div class="role-name">J-Codes</div>
+          <div class="role-org">Functional Directorates (J1–J8) · Primary process and resource owners</div>
+          <div class="role-phases">
+            <span class="rp-badge rp1">Phase 1</span>
+            <span class="rp-badge rp2">Phase 2</span>
+            <span class="rp-badge rp3">Phase 3</span>
+          </div>
+        </div>
+        <div class="role-right">
+          <ul class="role-items">
+            <li>Define the operational requirement before the pilot begins</li>
+            <li>Designate a <strong>single accountable owner</strong> at Gate A — not a committee</li>
+            <li>Provide end-user feedback and test participants during Phase 1</li>
+            <li>Sign the TAP at Gate B as the primary committing authority</li>
+            <li>Own sustainment funding and workforce integration in Phase 3</li>
+            <li><strong>J3 (Operations) and J4 (Logistics)</strong> are the primary receiving directorates for logistics and supply chain capabilities</li>
+            <li><strong>J6</strong> certifies architecture compatibility, co-manages ATO from Phase 1, and owns IT sustainment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-left">
+          <div class="role-name">D-Codes</div>
+          <div class="role-org">DLA Distribution, Disposition, Strategic Materials, Land &amp; Maritime, Aviation, Troop Support, Energy · Enterprise operating activities</div>
+          <div class="role-phases">
+            <span class="rp-badge rp1">Phase 1</span>
+            <span class="rp-badge rp2">Phase 2</span>
+            <span class="rp-badge rp3">Phase 3</span>
+          </div>
+        </div>
+        <div class="role-right">
+          <ul class="role-items">
+            <li>Serve as operational ground truth during the pilot — <strong>not passive observers</strong></li>
+            <li>Provide realistic transaction volume, data, and user populations for Phase 1 testing</li>
+            <li>Identify operational constraints (clearance requirements, OCONUS environments, surge conditions) that affect scalability</li>
+            <li>Participate in workforce readiness assessment and training pipeline design</li>
+            <li>Accept operational responsibility for the capability within their activity at Phase 3 deployment</li>
+            <li>Report sustainment performance data for Gate C and annual review cycles</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-left">
+          <div class="role-name">MSCs &amp; MILSVCs</div>
+          <div class="role-org">Military Service Components &amp; Military Service representatives · Warfighter requirements owners</div>
+          <div class="role-phases">
+            <span class="rp-badge rp1">Phase 1</span>
+            <span class="rp-badge rp2">Phase 2</span>
+            <span class="rp-badge rp3">Phase 3</span>
+          </div>
+        </div>
+        <div class="role-right">
+          <ul class="role-items">
+            <li>Validate that the capability addresses a genuine warfighter logistics requirement — not only an internal DLA efficiency</li>
+            <li>Provide Service-specific constraints: interoperability requirements, theater logistics standards, NIPR/SIPR access patterns</li>
+            <li>Confirm that enterprise scaling serves <strong>joint force equities</strong>, not a single Service or commodity</li>
+            <li>Participate in Gate B as concurring signatories when capability scope crosses Service equities</li>
+            <li>Coordinate contested logistics resilience requirements that shape Phase 3 supplier integration</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-left">
+          <div class="role-name">OUSW</div>
+          <div class="role-org">Office of the Under Secretary of Defense (Acquisition &amp; Sustainment) · Strategic oversight and policy</div>
+          <div class="role-phases">
+            <span class="rp-badge rp2">Phase 2</span>
+            <span class="rp-badge rp3">Phase 3</span>
+          </div>
+        </div>
+        <div class="role-right">
+          <ul class="role-items">
+            <li>Ensures the ESF is consistent with OUSD(A&amp;S) digital modernization policy and the DoD Digital Modernization Strategy</li>
+            <li>Provides policy clearance for data rights, IP strategy, and SBIR Phase III sole-source authorities exceeding DLA-level approval</li>
+            <li>Engages at Gate B for capabilities with <strong>DoD-wide applicability</strong> or replication potential beyond DLA</li>
+            <li>Coordinates with DIU and other OSD-level innovation actors to avoid duplication</li>
+            <li>Reviews Gate C outcomes for capabilities that may warrant a DoD-wide scaling recommendation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-left">
+          <div class="role-name">The Enabler</div>
+          <div class="role-org">J6 / IT &amp; Cybersecurity</div>
+          <div class="role-phases">
+            <span class="rp-badge rp1">Phase 1</span>
+            <span class="rp-badge rp2">Phase 2</span>
+            <span class="rp-badge rp3">Phase 3</span>
+          </div>
+        </div>
+        <div class="role-right">
+          <ul class="role-items">
+            <li>Co-manages ATO process beginning in Phase 1 — <strong>not handed off at Phase 2</strong></li>
+            <li>Certifies architecture compatibility with the DLA Digital Thread at Gate B</li>
+            <li>Confirms CI/CD pipeline and integration standards for Phase 3</li>
+            <li>Owns long-term network sustainment and security patching lifecycle</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <div class="role-left">
+          <div class="role-name">The Innovator</div>
+          <div class="role-org">OEM / SBIR Partner / Vendor</div>
+          <div class="role-phases">
+            <span class="rp-badge rp1">Phase 1</span>
+            <span class="rp-badge rp2">Phase 2</span>
+            <span class="rp-badge rp3">Phase 3</span>
+          </div>
+        </div>
+        <div class="role-right">
+          <ul class="role-items">
+            <li>Confirms contract vehicle readiness (OTA, IDIQ, FAR Part 12) <strong>before Gate A</strong></li>
+            <li>Provides commercialization pathway and IP/data rights transition plan</li>
+            <li>Demonstrates manufacturing or service scaling capacity relative to DLA enterprise volume</li>
+            <li>For SBIR awardees: confirms cleared workforce, cybersecurity posture, and ATO eligibility</li>
+            <li>Supports workforce training curriculum development in Phase 2</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION IV — ARTIFACTS -->
+  <section class="section" id="artifacts">
+    <div class="section-header">
+      <span class="section-num">IV.</span>
+      <h2 class="section-title">Mandatory Scaling Artifacts</h2>
+    </div>
+    <p class="section-intro">Three lean artifacts replace the heavy documentation of traditional acquisition. Each is purpose-built for a gate decision. Together they constitute the administrative record of the scaling effort.</p>
+
+    <div class="artifacts">
+      <div class="artifact-card">
+        <div class="artifact-hdr">
+          <div class="artifact-name">Pilot Charter</div>
+          <div class="artifact-gate">Required before Phase 1 begins · No charter, no pilot</div>
+        </div>
+        <div class="artifact-body">
+          The contract between J68 and the enterprise before any work begins.
+          <ul class="artifact-items">
+            <li>Operational problem statement validated by the receiving J-Code or D-Code</li>
+            <li>Quantified success metrics with explicit measurement methodology</li>
+            <li>Kill criteria — conditions that will terminate the pilot</li>
+            <li>Named presumptive enterprise owner (directorate and individual)</li>
+            <li>ATO initiation date and anticipated Phase III contracting vehicle</li>
+            <li>For SBIR-origin pilots: sole-source, FAR Part 12, or OTA exit declared at this stage</li>
+            <li>Bridge funding source identified</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="artifact-card">
+        <div class="artifact-hdr">
+          <div class="artifact-name">Transition Action Plan (TAP)</div>
+          <div class="artifact-gate">Core document for Gate B · Signed by receiving directorate</div>
+        </div>
+        <div class="artifact-body">
+          The signed ownership transfer instrument. Completed before Gate B.
+          <ul class="artifact-items">
+            <li>Funding tail: POM-aligned funding confirmed, bridge funding source documented</li>
+            <li>Workforce readiness assessment results and training delivery timeline</li>
+            <li>Exact date and event at which J68 steps away — not a range, a date</li>
+            <li>Confirmed contract vehicle and finalized SBIR data rights/IP plan</li>
+            <li>Help desk, tier-1 support staffing plan, and change management approach</li>
+            <li>Concurrence documentation from MSC/MILSVC and OUSW as applicable</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="artifact-card">
+        <div class="artifact-hdr">
+          <div class="artifact-name">Capability Sustainment Strategy</div>
+          <div class="artifact-gate">Required before Gate C</div>
+        </div>
+        <div class="artifact-body">
+          Defines how the capability is managed for the long term.
+          <ul class="artifact-items">
+            <li>Vendor relationship structure, data rights posture, and re-competition strategy</li>
+            <li>CI/CD pipeline and integration standards maintained by J6</li>
+            <li>Annual sustainment review schedule with corrective action authority</li>
+            <li>Digital Thread alignment metric and baseline vs. Gate A projections</li>
+            <li>For DoD-wide capabilities: summary package for OUSW review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-wf">
+      <div class="alert-label">Workforce Readiness</div>
+      <div class="alert-body">A workforce readiness assessment is a Gate B prerequisite — not a Phase 3 activity. It must cover: training curriculum and delivery timeline, help desk and tier-1 support staffing, change management plan, and DLA Digital Thread onboarding for the specific capability. A completed pilot does not equal a ready workforce. Enterprise scaling fails when end users are unprepared.</div>
+    </div>
+  </section>
+
+  <!-- SECTION V — SBIR/STTR -->
+  <section class="section" id="sbir">
+    <div class="section-header">
+      <span class="section-num">V.</span>
+      <h2 class="section-title">SBIR/STTR Integration</h2>
+    </div>
+    <p class="section-intro">SBIR/STTR is a federal R&amp;D funding mechanism, not a procurement pathway. Phase II awards are the natural feeder into ESF Phase 1 — but the structural differences between SBIR/STTR and standard acquisition create three failure modes the ESF must actively manage.</p>
+
+    <div class="sbir-map">
+      <div class="sbir-map-hdr">
+        <span>SBIR Phase</span>
+        <span>ESF Role</span>
+      </div>
+      <div class="sbir-map-row">
+        <div class="sbir-cell">Phase II SBIR/STTR</div>
+        <div class="sbir-cell">Entry point for ESF Phase 1. Funds the de-risking work governed by the Pilot Charter. The Phase III contracting vehicle must be identified before the pilot launches — not discovered at Gate B.</div>
+      </div>
+      <div class="sbir-map-row">
+        <div class="sbir-cell">Phase III SBIR</div>
+        <div class="sbir-cell">Executed during ESF Phase 2. DLA may sole-source to the SBIR awardee without competition, but only with a budget-backed contracting vehicle. If none exists, bridge funding must be confirmed at Gate A. Exit path (sole-source, FAR Part 12, or OTA) must be declared in the Pilot Charter.</div>
+      </div>
+    </div>
+
+    <div class="sbir-failures">
+      <div class="sbir-fail-card">
+        <div class="sbir-fail-hdr">Valley of Death</div>
+        <div class="sbir-fail-body">Phase II ends, Gate A succeeds, and the company waits 18+ months for a contracting action while the team dissolves. <strong>Mitigation:</strong> The TAP must identify the Phase III contracting vehicle before Gate A. Bridge funding covers the gap between pilot completion and POM-aligned funding.</div>
+      </div>
+      <div class="sbir-fail-card">
+        <div class="sbir-fail-hdr">Scaling Mismatch</div>
+        <div class="sbir-fail-body">SBIR awardees are small businesses by definition. They may lack manufacturing capacity, cleared workforce, or cybersecurity posture to serve DLA enterprise volume. <strong>Mitigation:</strong> The Innovator role's scaling capacity assessment at Gate A must be evaluated honestly — not optimistically.</div>
+      </div>
+      <div class="sbir-fail-card">
+        <div class="sbir-fail-hdr">Data Rights Lock-In</div>
+        <div class="sbir-fail-body">SBIR firms retain stronger IP protections than standard FAR acquisitions by default. Without a negotiated data rights plan, DLA may be locked into a sole-source vendor relationship indefinitely. <strong>Mitigation:</strong> The Capability Sustainment Strategy must confirm that sufficient rights exist to re-compete support contracts.</div>
+      </div>
+    </div>
+
+    <div class="alert alert-kill">
+      <div class="alert-label">Charter Requirement for SBIR Pilots</div>
+      <div class="alert-body">Any pilot originating from a Phase II SBIR/STTR must declare, at Pilot Charter approval, whether the anticipated exit is a Phase III sole-source, a competitive FAR Part 12 commercial buy, or an OTA follow-on. That decision shapes ATO requirements, data rights negotiations, workforce training, and the PPBE bridge — and is far harder to reverse at Gate B than to commit to at the start.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="background:var(--navy); color:rgba(255,255,255,0.5); text-align:center; padding:2rem; font-size:12px; letter-spacing:0.04em;">
+  Defense Logistics Agency &nbsp;·&nbsp; J68 Innovation &amp; Technology &nbsp;·&nbsp; Enterprise Scaling Framework &nbsp;·&nbsp; SES/GOFO Roundtable Reference
+</footer>
+
+</body>
+</html>
